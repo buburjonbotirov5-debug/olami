@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kimyo Olami - Interaktiv Platforma</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --primary: #06b6d4;
+            --primary-hover: #0891b2;
+            --accent: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(30, 41, 59, 0.9);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        header p {
+            color: var(--text-muted);
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            background: #182234;
+            gap: 10px;
+            padding: 10px;
+        }
+
+        nav button {
+            padding: 12px 20px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        nav button:hover, nav button.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        main {
+            flex: 1;
+            max-width: 1000px;
+            width: 100%;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        .tab-content {
+            display: none;
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Elements Grid */
+        .elements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .element-card {
+            background: #0f172a;
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .element-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .element-card .symbol {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .element-card .name {
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .element-card .num {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .info-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #0f172a;
+            border-left: 4px solid var(--accent);
+            border-radius: 6px;
+        }
+
+        /* Simulator */
+        .reaction-box {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .select-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            font-size: 1.2rem;
+        }
+
+        select {
+            padding: 10px;
+            border-radius: 6px;
+            background: #0f172a;
+            color: white;
+            border: 1px solid var(--primary);
+            font-size: 1rem;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: var(--primary-hover);
+        }
+
+        .result-box {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin-top: 15px;
+        }
+
+        /* Quiz */
+        .quiz-option {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: #0f172a;
+            border: 1px solid var(--primary);
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 1rem;
+        }
+
+        .quiz-option:hover {
+            background: var(--primary);
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: #182234;
+            color: var(--text-muted);
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🧪 Kimyo Olami</h1>
+        <p>Interaktiv ta'lim va tajriba platformasi</p>
+    </header>
+
+    <nav>
+        <button class="active" onclick="openTab('elements')">Elementlar</button>
+        <button onclick="openTab('reactions')">Reaksiya Simulatori</button>
+        <button onclick="openTab('quiz')">Kimyo Testi</button>
+    </nav>
+
+    <main>
+        <!-- 1-TAB: Elementlar -->
+        <section id="elements" class="tab-content active">
+            <h2>Asosiy Kimyoviy Elementlar</h2>
+            <p style="color: var(--text-muted);">Batafsil ma'lumot olish uchun element ustiga bosing:</p>
+            
+            <div class="elements-grid" id="elements-container"></div>
+            <div class="info-box" id="element-info">
+                <h3>Element tanlang</h3>
+                <p>Ma'lumot bu yerda ko'rinadi.</p>
+            </div>
+        </section>
+
+        <!-- 2-TAB: Reaksiya Simulatori -->
+        <section id="reactions" class="tab-content">
+            <h2>Kimyoviy Reaksiya Simulatori</h2>
+            <p style="color: var(--text-muted);">Ikkita moddani tanlang va reaksiyani kuzating:</p>
+            
+            <div class="reaction-box">
+                <div class="select-group">
+                    <select id="reagent1">
+                        <option value="H2">Vodorod (H₂)</option>
+                        <option value="Na">Natriy (Na)</option>
+                        <option value="HCl">Xlorid kislota (HCl)</option>
+                    </select>
+                    <span>+</span>
+                    <select id="reagent2">
+                        <option value="O2">Kislorod (O₂)</option>
+                        <option value="Cl2">Xlor (Cl₂)</option>
+                        <option value="NaOH">Natriy gidroksid (NaOH)</option>
+                    </select>
+                </div>
+                <button class="btn" onclick="mixReagents()">Aralashtirish</button>
+                <div class="result-box" id="reaction-result"></div>
+            </div>
+        </section>
+
+        <!-- 3-TAB: Quiz -->
+        <section id="quiz" class="tab-content">
+            <h2>Kimyoviy Bilimni Sinash</h2>
+            <div id="quiz-container">
+                <p id="quiz-question" style="font-size: 1.2rem; margin-bottom: 15px;"></p>
+                <div id="quiz-options"></div>
+                <p id="quiz-score" style="margin-top: 15px; font-weight: bold;"></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        &copy; Kimyo Olami Platformasi | Muallif: <strong>Botirov Boburjon</strong>
+    </footer>
+
+    <script>
+        // Elementlar ma'lumotlari
+        const elementsData = [
+            { num: 1, symbol: "H", name: "Vodorod", desc: "Koinotdagi eng ko'p tarqalgan, eng yengil gaz." },
+            { num: 2, symbol: "He", name: "Geliy", desc: "Inert gaz, yonmaydi va havodan yengil." },
+            { num: 6, symbol: "C", name: "Uglerod", desc: "Organik birikmalarning va barcha hayotning asosi." },
+            { num: 7, symbol: "N", name: "Azot", desc: "Atmosferaning 78% qismini tashkil qiluvchi gaz." },
+            { num: 8, symbol: "O", name: "Kislorod", desc: "Nafas olish va yonish jarayoni uchun zarur gaz." },
+            { num: 11, symbol: "Na", name: "Natriy", desc: "Juda faol ishqoriy metall, suv bilan shiddatli reaksiyaga kirishadi." },
+            { num: 17, symbol: "Cl", name: "Xlor", desc: "O'tkir hidli, sariq-yashil tusli zaharli gaz." },
+            { num: 79, symbol: "Au", name: "Oltin", desc: "Oltin rangli, korroziyaga uchramaydigan qimmatbaho metall." }
+        ];
+
+        // Elementlarni chiqarish
+        const container = document.getElementById('elements-container');
+        elementsData.forEach(el => {
+            const card = document.createElement('div');
+            card.className = 'element-card';
+            card.onclick = () => showElementInfo(el);
+            card.innerHTML = `
+                <div class="num">${el.num}</div>
+                <div class="symbol">${el.symbol}</div>
+                <div class="name">${el.name}</div>
+            `;
+            container.appendChild(card);
+        });
+
+        function showElementInfo(el) {
+            document.getElementById('element-info').innerHTML = `
+                <h3>${el.name} (${el.symbol}) - Atom raqami: ${el.num}</h3>
+                <p>${el.desc}</p>
+            `;
+        }
+
+        // Tab almashtirish
+        function openTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // Reaksiya Simulatori
+        function mixReagents() {
+            const r1 = document.getElementById('reagent1').value;
+            const r2 = document.getElementById('reagent2').value;
+            const res = document.getElementById('reaction-result');
+
+            if ((r1 === "H2" && r2 === "O2")) {
+                res.innerText = "2H₂ + O₂ ➔ 2H₂O (Suv hosil bo'ldi!)";
+            } else if ((r1 === "Na" && r2 === "Cl2")) {
+                res.innerText = "2Na + Cl₂ ➔ 2NaCl (Osh tuz hosil bo'ldi!)";
+            } else if ((r1 === "HCl" && r2 === "NaOH")) {
+                res.innerText = "HCl + NaOH ➔ NaCl + H₂O (Neytrallanish reaksiyasi!)";
+            } else {
+                res.innerText = "Bu moddalar berilgan sharoitda to'g'ridan-to'g'ri reaksiyaga kirishmaydi.";
+            }
+        }
+
+        // Quiz
+        const quizData = [
+            { q: "Suvning kimyoviy formulasini toping:", options: ["H2O", "CO2", "NaCl", "O2"], correct: 0 },
+            { q: "Atmosferada eng ko'p uchraydigan gaz qaysi?", options: ["Kislorod", "Vodorod", "Azot", "Geliy"], correct: 2 },
+            { q: "Osh tuzining kimyoviy nomi nima?", options: ["Natriy gidroksid", "Natriy xlorid", "Kalsiy karbonat", "Kaliy xlorid"], correct: 1 }
+        ];
+
+        let currentQ = 0;
+        let score = 0;
+
+        function loadQuiz() {
+            const q = quizData[currentQ];
+            document.getElementById('quiz-question').innerText = q.q;
+            const optionsBox = document.getElementById('quiz-options');
+            optionsBox.innerHTML = '';
+
+            q.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-option';
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    if (i === q.correct) score += 10;
+                    currentQ++;
+                    if (currentQ < quizData.length) {
+                        loadQuiz();
+                    } else {
+                        document.getElementById('quiz-container').innerHTML = `<h3>Test yakunlandi!</h3><p>Sizning ballingiz: ${score}</p>`;
+                    }
+                };
+                optionsBox.appendChild(btn);
+            });
+            document.getElementById('quiz-score').innerText = `Joriy ball: ${score}`;
+        }
+
+        loadQuiz();
+    </script>
+</body>
+</html>
